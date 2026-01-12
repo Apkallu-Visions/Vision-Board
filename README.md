@@ -1,7 +1,7 @@
 
-  # Project Restoration Assistance (Copy)
+  # Final Ambrosia
 
-  This is a code bundle for Project Restoration Assistance (Copy). The original project is available at https://www.figma.com/design/HQ5BlcvZRGjgPRCGhc6CYH/Project-Restoration-Assistance--Copy-.
+  This is a code bundle for Final Ambrosia. The original project is available at https://www.figma.com/design/HQ5BlcvZRGjgPRCGhc6CYH/Final-Ambrosia.
 
   ## Running the code
 

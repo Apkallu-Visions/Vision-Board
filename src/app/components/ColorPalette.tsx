@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -8,26 +7,22 @@ interface Color {
   hex: string;
 }
 
-export function ColorPalette() {
-  const [colors, setColors] = useState<Color[]>([
-    { id: '1', name: 'Honey Gold', hex: '#F4A460' },
-    { id: '2', name: 'Saffron', hex: '#F4A742' },
-    { id: '3', name: 'Marigold', hex: '#FFAA33' },
-    { id: '4', name: 'Amber', hex: '#FFBF00' },
-    { id: '5', name: 'Butter Yellow', hex: '#FFFACD' },
-    { id: '6', name: 'White Gold', hex: '#FFE5B4' },
-  ]);
+interface ColorPaletteProps {
+  colors: Color[];
+  onChange: (colors: Color[]) => void;
+}
 
+export function ColorPalette({ colors, onChange }: ColorPaletteProps) {
   const addColor = () => {
-    setColors([...colors, { id: Date.now().toString(), name: 'New Color', hex: '#FFFFFF' }]);
+    onChange([...colors, { id: Date.now().toString(), name: 'New Color', hex: '#FFFFFF' }]);
   };
 
   const removeColor = (id: string) => {
-    setColors(colors.filter(c => c.id !== id));
+    onChange(colors.filter(c => c.id !== id));
   };
 
   const updateColor = (id: string, field: 'name' | 'hex', value: string) => {
-    setColors(colors.map(c => c.id === id ? { ...c, [field]: value } : c));
+    onChange(colors.map(c => c.id === id ? { ...c, [field]: value } : c));
   };
 
   return (

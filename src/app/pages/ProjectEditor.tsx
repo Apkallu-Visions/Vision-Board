@@ -68,6 +68,22 @@ const getDefaultProjectData = () => ({
   costumes: [],
   costumeMaterials: [],
   costumeDesignInspo: ['', '', '', ''],
+  moodBoardImages: [
+    { id: '1', url: 'https://images.unsplash.com/photo-1470790376778-a9fbc86d70e2?w=400', caption: 'Golden honey texture' },
+    { id: '2', url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400', caption: 'Flowers & petals' },
+    { id: '3', url: 'https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=400', caption: 'Silk draping' },
+  ],
+  colorPaletteColors: [
+    { id: '1', name: 'Honey Gold', hex: '#F4A460' },
+    { id: '2', name: 'Saffron', hex: '#F4A742' },
+    { id: '3', name: 'Marigold', hex: '#FFAA33' },
+    { id: '4', name: 'Amber', hex: '#FFBF00' },
+    { id: '5', name: 'Butter Yellow', hex: '#FFFACD' },
+    { id: '6', name: 'White Gold', hex: '#FFE5B4' },
+  ],
+  performers: [],
+  budgetCategories: [],
+  productionNotes: [],
 });
 
 export function ProjectEditor() {
@@ -98,6 +114,11 @@ export function ProjectEditor() {
   const [costumes, setCostumes] = useState<any[]>([]);
   const [costumeMaterials, setCostumeMaterials] = useState<any[]>([]);
   const [costumeDesignInspo, setCostumeDesignInspo] = useState<string[]>([]);
+  const [moodBoardImages, setMoodBoardImages] = useState<any[]>([]);
+  const [colorPaletteColors, setColorPaletteColors] = useState<any[]>([]);
+  const [performers, setPerformers] = useState<any[]>([]);
+  const [budgetCategories, setBudgetCategories] = useState<any[]>([]);
+  const [productionNotes, setProductionNotes] = useState<any[]>([]);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
   const [hasChanges, setHasChanges] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
@@ -152,6 +173,11 @@ export function ProjectEditor() {
       setCostumes(data.costumes || []);
       setCostumeMaterials(data.costumeMaterials || []);
       setCostumeDesignInspo(data.costumeDesignInspo || ['', '', '', '']);
+      setMoodBoardImages(data.moodBoardImages || []);
+      setColorPaletteColors(data.colorPaletteColors || []);
+      setPerformers(data.performers || []);
+      setBudgetCategories(data.budgetCategories || []);
+      setProductionNotes(data.productionNotes || []);
       setLastSaved(data.lastSaved ? new Date(data.lastSaved) : null);
     } else {
       // Initialize with default data for new project
@@ -180,6 +206,11 @@ export function ProjectEditor() {
       setCostumes(defaults.costumes);
       setCostumeMaterials(defaults.costumeMaterials);
       setCostumeDesignInspo(defaults.costumeDesignInspo);
+      setMoodBoardImages(defaults.moodBoardImages);
+      setColorPaletteColors(defaults.colorPaletteColors);
+      setPerformers(defaults.performers);
+      setBudgetCategories(defaults.budgetCategories);
+      setProductionNotes(defaults.productionNotes);
       
       // Save initial data
       saveProject();
@@ -215,6 +246,11 @@ export function ProjectEditor() {
       costumes,
       costumeMaterials,
       costumeDesignInspo,
+      moodBoardImages,
+      colorPaletteColors,
+      performers,
+      budgetCategories,
+      productionNotes,
       lastSaved: now.toISOString(),
     };
 
@@ -241,7 +277,7 @@ export function ProjectEditor() {
   // Mark changes whenever state updates
   useEffect(() => {
     setHasChanges(true);
-  }, [activeTab, projectTitle, projectSubtitle, overviewDescription, overviewTheme, overviewAccents, overviewLight, setConcepts, shots, directionNote, choreography, choreoSceneDetails, symbolicElements, lightingSetups, colorGrading, storyboard, storyboardQuote, productionEquipment, expansionOpportunities, visionStatement, textureElements, costumes, costumeMaterials, costumeDesignInspo]);
+  }, [activeTab, projectTitle, projectSubtitle, overviewDescription, overviewTheme, overviewAccents, overviewLight, setConcepts, shots, directionNote, choreography, choreoSceneDetails, symbolicElements, lightingSetups, colorGrading, storyboard, storyboardQuote, productionEquipment, expansionOpportunities, visionStatement, textureElements, costumes, costumeMaterials, costumeDesignInspo, moodBoardImages, colorPaletteColors, performers, budgetCategories, productionNotes]);
 
   // Expansion opportunity functions
   const addExpansionOpportunity = () => {
@@ -352,21 +388,21 @@ export function ProjectEditor() {
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <h3 className="text-amber-900">Theme</h3>
-                    <input
-                      type="text"
+                    <AutoExpandTextarea
                       value={overviewTheme}
                       onChange={(e) => setOverviewTheme(e.target.value)}
-                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[40px]"
+                      placeholder="Enter theme..."
                     />
                   </div>
 
                   <div className="space-y-2">
                     <h3 className="text-amber-900">Accents</h3>
-                    <input
-                      type="text"
+                    <AutoExpandTextarea
                       value={overviewAccents}
                       onChange={(e) => setOverviewAccents(e.target.value)}
-                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[40px]"
+                      placeholder="Color accents..."
                     />
                   </div>
 
@@ -377,11 +413,11 @@ export function ProjectEditor() {
 
                   <div className="space-y-2">
                     <h3 className="text-amber-900">Light</h3>
-                    <input
-                      type="text"
+                    <AutoExpandTextarea
                       value={overviewLight}
                       onChange={(e) => setOverviewLight(e.target.value)}
-                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      className="w-full text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500 min-h-[40px]"
+                      placeholder="Lighting description..."
                     />
                   </div>
                 </div>
@@ -405,13 +441,13 @@ export function ProjectEditor() {
                 <CardTitle className="text-amber-900">Color Palette</CardTitle>
               </CardHeader>
               <CardContent>
-                <ColorPalette />
+                <ColorPalette colors={colorPaletteColors} onChange={setColorPaletteColors} />
               </CardContent>
             </Card>
 
             <Card className="border-amber-200 bg-white/80 backdrop-blur">
               <CardContent className="pt-6">
-                <MoodBoard />
+                <MoodBoard images={moodBoardImages} onChange={setMoodBoardImages} />
               </CardContent>
             </Card>
 
@@ -608,7 +644,7 @@ export function ProjectEditor() {
 
           {/* Production Tab */}
           <TabsContent value="production" className="space-y-6">
-            <PerformerDirectory />
+            <PerformerDirectory performers={performers} onChange={setPerformers} />
 
             <Card className="border-amber-200 bg-white/80 backdrop-blur">
               <CardHeader>
@@ -647,14 +683,14 @@ export function ProjectEditor() {
               </Card>
             </div>
 
-            <BudgetTracker />
+            <BudgetTracker categories={budgetCategories} onChange={setBudgetCategories} />
 
             <Card className="border-amber-200 bg-white/80 backdrop-blur">
               <CardHeader>
                 <CardTitle className="text-amber-900">Production Notes</CardTitle>
               </CardHeader>
               <CardContent>
-                <ProductionNotes />
+                <ProductionNotes notes={productionNotes} onChange={setProductionNotes} />
               </CardContent>
             </Card>
           </TabsContent>

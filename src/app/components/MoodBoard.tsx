@@ -9,28 +9,27 @@ interface MoodImage {
   caption: string;
 }
 
-export function MoodBoard() {
-  const [images, setImages] = useState<MoodImage[]>([
-    { id: '1', url: 'https://images.unsplash.com/photo-1470790376778-a9fbc86d70e2?w=400', caption: 'Golden honey texture' },
-    { id: '2', url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400', caption: 'Flowers & petals' },
-    { id: '3', url: 'https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=400', caption: 'Silk draping' },
-  ]);
+interface MoodBoardProps {
+  images: MoodImage[];
+  onChange: (images: MoodImage[]) => void;
+}
 
+export function MoodBoard({ images, onChange }: MoodBoardProps) {
   const [newUrl, setNewUrl] = useState('');
 
   const addImage = () => {
     if (newUrl.trim()) {
-      setImages([...images, { id: Date.now().toString(), url: newUrl, caption: 'New reference' }]);
+      onChange([...images, { id: Date.now().toString(), url: newUrl, caption: 'New reference' }]);
       setNewUrl('');
     }
   };
 
   const removeImage = (id: string) => {
-    setImages(images.filter(img => img.id !== id));
+    onChange(images.filter(img => img.id !== id));
   };
 
   const updateCaption = (id: string, caption: string) => {
-    setImages(images.map(img => img.id === id ? { ...img, caption } : img));
+    onChange(images.map(img => img.id === id ? { ...img, caption } : img));
   };
 
   return (
